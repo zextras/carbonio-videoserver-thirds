@@ -43,7 +43,7 @@ sha256sums=(
 _meson_build() {
   cd "${srcdir}/libnice-${pkgver}"
   export CFLAGS="${CFLAGS} -ffile-prefix-map=${srcdir}=."
-  export PKG_CONFIG_PATH="/opt/zextras/common/lib/pkgconfig:/opt/zextras/common/lib64/pkgconfig"
+  export PKG_CONFIG_PATH="/opt/zextras/common/lib/pkgconfig:/opt/zextras/common/lib64/pkgconfig${1:+:$1}"
 
   _meson_cross_flag=""
   if [ -n "${CROSS_COMPILE}" ] && echo "${CROSS_COMPILE}" | grep -q "aarch64"; then
@@ -68,7 +68,8 @@ build__ubuntu_noble() {
 }
 
 build__yum() {
-  _meson_build
+  # yap may install the i686 pkgconf, which does not search /usr/lib64
+  _meson_build "/usr/lib64/pkgconfig:/usr/share/pkgconfig"
 }
 
 package() {
