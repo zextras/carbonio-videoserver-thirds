@@ -4,7 +4,7 @@
 
 pkgname="carbonio-libopus"
 pkgver="1.6.1" # renovate: datasource=github-tags depName=xiph/opus
-pkgrel="1"
+pkgrel="2"
 pkgdesc="Totally open, royalty-free, highly versatile audio codec"
 arch=('aarch64' 'x86_64')
 maintainer="Zextras <packages@zextras.com"
@@ -23,7 +23,7 @@ sha256sums=('6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1')
 
 build() {
   cd "${srcdir}/opus-${pkgver}"
-  export CFLAGS="${CFLAGS} -ffile-prefix-map=${srcdir}=."
+  export CFLAGS="-O2 ${CFLAGS} -ffile-prefix-map=${srcdir}=."
   export LDFLAGS="-Wl,-rpath,/opt/zextras/common/lib"
   export PKG_CONFIG_PATH="/opt/zextras/common/lib/pkgconfig:/opt/zextras/common/lib64/pkgconfig"
 
