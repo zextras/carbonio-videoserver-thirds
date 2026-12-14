@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 pkgname="carbonio-libsrtp"
-pkgver="2.8.1" # renovate: datasource=github-releases depName=cisco/libsrtp
-pkgrel="2"
+pkgver="2.8.3" # renovate: datasource=github-releases depName=cisco/libsrtp
+pkgrel="1"
 pkgdesc="Library for SRTP (Secure Realtime Transport Protocol)"
 arch=('aarch64' 'x86_64')
 maintainer="Zextras <packages@zextras.com"
@@ -15,7 +15,7 @@ priority="important"
 source=(
   "https://github.com/cisco/libsrtp/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('ef5569220749529d778013aae1178391d972570a2b4f7288dda22effa875b07c')
+sha256sums=('dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059')
 
 build() {
   cd "${srcdir}/libsrtp-${pkgver}"
